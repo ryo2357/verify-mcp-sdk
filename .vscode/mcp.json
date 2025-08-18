@@ -1,0 +1,10 @@
+{
+  "servers": {
+    "verify-mcp-sdk": {
+      "type": "stdio",
+      "command": "./target/debug/verify-mcp-sdk",
+      "args": []
+    }
+  },
+  "inputs": []
+}
