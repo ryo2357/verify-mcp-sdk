@@ -5,7 +5,7 @@ use once_cell::sync::Lazy;
 use std::path::PathBuf;
 
 mod logger;
-mod common;
+mod counter;
 
 pub static LOG_DIR: Lazy<PathBuf>  = Lazy::new(||{PathBuf::from("./.config")});
 
@@ -18,7 +18,7 @@ async fn main() -> anyhow::Result<()> {
     info!("Starting MCP server");
 
     // Counterサービスを作成し、標準入出力トランスポートで提供
-    let service = common::counter::Counter::new().serve(stdio()).await?;
+    let service = counter::Counter::new().serve(stdio()).await?;
 
     // クライアントからの要求を待機
     service.waiting().await?;
